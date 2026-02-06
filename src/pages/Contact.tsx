@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { Mail, MapPin, Phone, Send, CheckCircle, Twitter, Twitch, Youtube, Instagram, MessageCircle } from 'lucide-react';
 import Layout from '@/components/Layout';
+import { Helmet } from "react-helmet-async";
+
 
 const Contact = () => {
   const titleRef = useRef<HTMLDivElement>(null);
@@ -33,25 +35,55 @@ const Contact = () => {
 
     return () => ctx.revert();
   }, []);
+const handleSubmit = async (e: React.FormEvent) => {
+  e.preventDefault();
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
+  try {
+    const res = await fetch("https://saltnpepper.spotcommglobal.com/contact_mail.php", {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify(formData),
+});
+
+
+    const data = await res.json();
+
+    if (data.success) {
+      setIsSubmitted(true);
+
+      gsap.fromTo(
+        ".success-message",
+        { scale: 0, opacity: 0 },
+        { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(1.7)" }
+      );
+    } else {
+      alert(data.message || "Failed to send message");
+    }
+  } catch (err) {
+    alert("Server error. Please try again later.");
+  }
+};
+
+  // const handleSubmit = (e: React.FormEvent) => {
+  //   e.preventDefault();
     
-    gsap.to(formRef.current, {
-      scale: 0.95,
-      duration: 0.1,
-      yoyo: true,
-      repeat: 1,
-      onComplete: () => {
-        setIsSubmitted(true);
-        gsap.fromTo(
-          '.success-message',
-          { scale: 0, opacity: 0 },
-          { scale: 1, opacity: 1, duration: 0.5, ease: 'back.out(1.7)' }
-        );
-      },
-    });
-  };
+  //   gsap.to(formRef.current, {
+  //     scale: 0.95,
+  //     duration: 0.1,
+  //     yoyo: true,
+  //     repeat: 1,
+  //     onComplete: () => {
+  //       setIsSubmitted(true);
+  //       gsap.fromTo(
+  //         '.success-message',
+  //         { scale: 0, opacity: 0 },
+  //         { scale: 1, opacity: 1, duration: 0.5, ease: 'back.out(1.7)' }
+  //       );
+  //     },
+  //   });
+  // };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -67,6 +99,11 @@ const Contact = () => {
 
   return (
     <Layout>
+      <Helmet>
+  <title>Contact Offstrike (OFS) | Esports Events & Partnerships</title>
+  <meta name="description" content="Contact Offstrike (OFS) for esports events, tournament participation, partnerships, sponsorships, and global gaming collaborations." />
+</Helmet>
+
       <section className="relative min-h-screen pt-32 pb-20">
         {/* Background */}
         <div className="absolute inset-0 bg-gradient-to-b from-background via-secondary/10 to-background" />
@@ -171,7 +208,7 @@ const Contact = () => {
               ) : (
                 <div className="success-message bg-card/50 backdrop-blur-sm rounded-2xl border border-primary/50 p-12 text-center">
                   <CheckCircle className="w-16 h-16 text-primary mx-auto mb-6" />
-                  <h2 className="font-orbitron text-2xl font-bold mb-4 text-foreground">Message Sent!</h2>
+                  <h2 className="font-orbitron text-2xl  font-bold mb-4 text-foreground">Message Sent!</h2>
                   <p className="text-muted-foreground mb-6">
                     Thanks for reaching out. We'll get back to you within 24-48 hours.
                   </p>
@@ -198,7 +235,7 @@ const Contact = () => {
                   </div>
                   <div>
                     <p className="text-sm text-muted-foreground">Email</p>
-                    <p className="font-medium text-foreground">contact@ofs.gg</p>
+                    <p className="font-medium text-foreground">marketing@ofs.gg</p>
                   </div>
                 </div>
 
@@ -208,7 +245,7 @@ const Contact = () => {
                   </div>
                   <div>
                     <p className="text-sm text-muted-foreground">Location</p>
-                    <p className="font-medium text-foreground">Karachi, SH</p>
+                    <p className="font-medium text-foreground">Karachi, Pakistan</p>
                   </div>
                 </div>
 
@@ -218,7 +255,7 @@ const Contact = () => {
                   </div>
                   <div>
                     <p className="text-sm text-muted-foreground">Phone</p>
-                    <p className="font-medium text-foreground">+92 331 2440278</p>
+                    <p className="font-medium text-foreground">+923312440278</p>
                   </div>
                 </div>
               </div>
@@ -250,7 +287,7 @@ const Contact = () => {
                   <input
                     type="email"
                     placeholder="your@email.com"
-                    className="input-neon flex-1 rounded-sm"
+                    className="input-neon flex-1 rounded-sm text-black px-4 "
                   />
                   <button className="btn-neon px-4">
                     <Send className="w-4 h-4" />

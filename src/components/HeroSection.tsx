@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
+import { Helmet } from "react-helmet-async";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -7,27 +8,27 @@ gsap.registerPlugin(ScrollTrigger);
 const carouselData = [
   {
     titles: ["NEXT LEVEL", "INNOVATION"],
-    image: "/slide.png"
+    image: "/slide (1).png"
   },
   {
     titles: ["LIVING THE", "ESPORTS DREAM"],
-    image: "/slide1.jpeg"
+    image: "/slide (1).jpg"
   },
   {
     titles: ["HIGH QUALITY", "HIGH IMPACT"],
-    image: "/slide3.jpeg"
+    image: "/slide (2).png"
   },
   {
     titles: ["DYNAMIC GAMING", "EXPERIENCE"],
-    image: "/slide2.jpeg"
+    image: "/slide (2).jpg"
   },
   {
     titles: ["ENGAGED FANS", "EXPERIENCE"],
-    image: "/slide4.jpeg"
+    image: "/slide (1).jpg"
   },
   {
     titles: ["COMMERCIAL", "SUCCESS"],
-    image: "/slide.png"
+    image: "/slide (4).png"
   },
 ];
 
@@ -47,9 +48,55 @@ const stats: Stat[] = [
 ];
 
 const partners = [
-  { name: "Spotcomm", image: "/spotcomm.png" },
-  { name: "Vider Media", image: "/vidermedia.png" },
-  // { name: "Dreamworld", image: "/dreamworld.png" },
+  { name: "Spotcomm", image: "/spotcomm.png", hoverColor: "#7F3E98" },
+  { name: "Vider Media", image: "/vidermedia.png", hoverColor: "#F18C24" },
+];
+const faqs = [
+  {
+    question: "What is the purpose of the event?",
+    answer:
+      "OFFSTRIKE aims to elevate Pakistan’s esports ecosystem by delivering a world-class Counter-Strike 2 tournament that matches international production, competition, and broadcast standards."
+  },
+  {
+    question: "What is the event about?",
+    answer:
+      "This is a Tier-2 CS2 LAN event featuring elite teams from Europe, Southeast Asia, and Pakistan competing in a professionally produced offline tournament."
+  },
+  {
+    question: "What is the winning prize?",
+    answer:
+      "The winning team will receive a total prize pool of $10,000."
+  },
+  {
+    question: "Where is the event venue located?",
+    answer:
+      "The event will be held at Dreamworld Resort, Karachi."
+  },
+  {
+    question: "Will international teams participate?",
+    answer:
+      "Yes. OFFSTRIKE features teams from Europe, Southeast Asia, and Pakistan, creating never-before-seen competitive matchups."
+  },
+  {
+    question: "What game is being played?",
+    answer:
+      "The main title of OFFSTRIKE is Counter-Strike 2 (CS2)."
+  },
+  {
+    question: "Will the event be livestreamed?",
+    answer:
+      "Yes. The event will be broadcast live with professional casters, observers, multicam production, and live stats."
+  },
+  {
+    question: "Is the event open to the public?",
+    answer:
+      "Only registered spectators will be allowed to attend the event."
+  },
+  {
+    question: "Who is organizing OFFSTRIKE?",
+    answer:
+      "OFFSTRIKE is a joint venture between Spotcomm Global and Vider Media."
+  }
 ];
 
 export default function HeroSection() {
@@ -245,59 +292,87 @@ export default function HeroSection() {
 
   return (
     <>
-      {/* Hero Mobile */}
-     {/* Hero - Mobile (Fully Responsive) */}
-<div className="w-full bg-black relative block md:hidden h-screen">
-  {/* Video Background */}
-  <div className="absolute inset-0">
-    <video
-      autoPlay
-      loop
-      muted
-      playsInline
-      className="w-full h-full object-cover"
-    >
-      <source src="/video.mp4" type="video/mp4" />
-    </video>
-    {/* Dark Overlay for better text readability */}
-    <div className="absolute inset-0 bg-black/60" />
-  </div>
+      <Helmet>
+        <title>Offstrike 2026 – International Tier-2 CS2 LAN Tournament Pakistan | OFS</title>
+        <meta
+          name="description"
+          content="Offstrike 2026 is Pakistan’s first Tier-2 international Counter-Strike 2 LAN tournament, bringing elite CS2 teams to Karachi for a world-class offline esports event."
+        />
+      </Helmet>
 
-  {/* Text Content - Centered & Responsive */}
-  <div className="absolute inset-0 z-30 flex flex-col items-start justify-center px-6 sm:px-10">
-    {/* Optional: Logo on top-left */}
-  
-    <h1 className="text-4xl xs:text-5xl sm:text-6xl md:text-7xl font-extrabold leading-tight text-white tracking-tight">
-      PURE<br />ENTERTAINMENT
-    </h1>
-
-    {/* Optional subtle tagline */}
-    {/* <p className="mt-6 text-lg sm:text-xl text-white/90 font-medium max-w-md">
-      Next-level esports experiences
-    </p> */}
-  </div>
-</div>
-
-      {/* Hero Desktop */}
-      <div className="relative bg-black overflow-hidden hidden md:block h-[70vh]">
-        <div className="absolute inset-0 bg-black/50 z-20" />
-        <video autoPlay loop muted playsInline className="absolute inset-0 w-full h-full object-cover">
-          <source src="/video.mp4" type="video/mp4" />
+      {/* ================= HERO MOBILE ================= */}
+      <div
+        className="w-full bg-black relative block md:hidden h-screen overflow-hidden"
+        aria-label="Offstrike CS2 International Event Hero Mobile"
+      >
+        {/* Video Background */}
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="metadata"
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full object-cover"
+        >
+          <source src="/aboutvideo.webm" type="video/webm" />
+          <source src="/aboutvideo.mp4" type="video/mp4" />
         </video>
-        <div className="absolute inset-0 z-30 flex items-center justify-center">
-          <div className="container max-w-7xl mx-auto px-5">
-            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-extrabold text-center leading-tight">
-              PURE ENTERTAINMENT
+
+        {/* Dark Overlay */}
+        <div className="absolute inset-0 bg-black/60 z-10" />
+
+        {/* Text Content */}
+        <div className="absolute inset-0 z-20 flex flex-col items-start justify-center px-6 sm:px-10">
+          <h1 className="text-4xl xs:text-5xl sm:text-6xl font-extrabold leading-tight text-white tracking-tight">
+            Pakistan’s First <br /> International CS-2 EVENT
+          </h1>
+
+          <p className="mt-6 text-lg sm:text-xl text-white/90 font-medium max-w-md">
+            Next-level esports experiences
+          </p>
+        </div>
+      </div>
+
+      {/* ================= HERO DESKTOP ================= */}
+      <div
+        className="relative bg-black overflow-hidden hidden md:block h-screen"
+        aria-label="Offstrike CS2 International Event Hero Desktop"
+      >
+        {/* Background Video */}
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="metadata"
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full object-cover"
+        >
+          <source src="/aboutvideo.webm" type="video/webm" />
+          <source src="/aboutvideo.mp4" type="video/mp4" />
+        </video>
+
+        {/* Overlay */}
+        <div className="absolute inset-0 bg-black/50 z-10" />
+
+        {/* Content */}
+        <div className="absolute inset-0 z-20 flex items-center justify-center">
+          <div className="container max-w-7xl mx-auto px-5 text-center">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-extrabold leading-tight text-white">
+              Pakistan’s First{" "}
+              <span className="block">International CS-2 EVENT</span>
             </h1>
           </div>
         </div>
       </div>
 
+
       {/* Offstrike Intro */}
-      <section className="max-w-7xl mx-auto px-5 py-20 offstrike-section">
+      <section className="max-w-8xl text-black mx-auto px-5 py-20 offstrike-section bg-white" >
         <div className="flex flex-col md:flex-row items-center justify-center gap-10 md:gap-20">
           <h2 className="text-4xl md:text-6xl font-extrabold leading-tight offstrike-title opacity-0">
-            <span className="block">OFFSTRIKE WHERE THE FUN IS IN THE</span>
+            <span className="block">OFFSTRIKE WHERE  <br />THE FUN IS IN THE</span>
             <span className="block">COMPETITION</span>
           </h2>
           <p className="text-lg md:text-xl max-w-2xl offstrike-text opacity-0">
@@ -307,13 +382,18 @@ export default function HeroSection() {
       </section>
 
       {/* Carousel */}
-      <section className="relative py-20 bg-cover bg-center carousel-section" style={{ backgroundImage: "url('/back1.png')", backgroundColor: "#7A2CBE" }}>
+      <section className="relative py-20 bg-cover bg-center carousel-section" style={{ backgroundImage: "url('/back1.png')" }}>
         <div className="absolute inset-0 bg-black/50 z-0" />
         <div className="relative z-10 max-w-7xl mx-auto px-5">
-          <div className="flex md:flex-row flex-col gap-10">
-            <div className="flex flex-col justify-center">
-              <p className="text-3xl md:text-4xl font-extrabold mb-4 text-white carousel-text opacity-0">WHAT WE'RE ALL ABOUT</p>
-              <h2 className="text-5xl md:text-7xl font-extrabold text-white leading-tight carousel-text opacity-0">
+          <div className="flex md:flex-row flex-col gap-10 items-center">
+
+            <div className="flex flex-col justify-center md:-translate-y-6 -translate-y-2">
+
+              <p className="text-3xl md:text-4xl font-extrabold mb-4 text-white carousel-text opacity-0">
+                WHAT WE'RE ALL ABOUT
+              </p>
+
+              <h2 className="text-5xl md:text-7xl sm:text-3xl font-extrabold text-white leading-tight carousel-text opacity-0">
                 {carouselData[currentSlide].titles.map((line, i) => (
                   <span key={i} className="block">{line}</span>
                 ))}
@@ -328,11 +408,17 @@ export default function HeroSection() {
                 ))}
               </div>
             </div>
-            <div className="relative w-full aspect-square overflow-hidden">
-              <div ref={carouselRef} className="flex transition-transform duration-500 ease-in-out h-full">
+            <div className="relative  aspect-square overflow-hidden flex items-center">
+
+              <div ref={carouselRef} className="flex transition-transform duration-500 ease-in-out ">
                 {carouselData.map((slide, i) => (
-                  <div key={i} className="flex-shrink-0 w-full h-full">
-                    <img src={slide.image} alt={slide.titles.join(" ")} className="w-full h-full object-cover" />
+                  <div key={i} className="flex-shrink-0 ">
+                    <img
+                      src={slide.image}
+                      alt={slide.titles.join(" ")}
+                      className="w-full h-full object-cover object-center"
+                    />
+
                   </div>
                 ))}
               </div>
@@ -344,11 +430,26 @@ export default function HeroSection() {
       {/* Partners */}
       <section className="py-20 bg-black/95 partners-section" style={{ backgroundImage: "url('/partners.png')", backgroundSize: "cover" }}>
         <div className="max-w-7xl mx-auto px-5">
-          <h2 className="text-5xl md:text-6xl font-extrabold text-center mb-16 text-white">OUR PARTNERS</h2>
+          <h2 className="text-5xl md:text-6xl font-extrabold text-center mb-16 text-white text-glow-cyan">OUR PARTNERS</h2>
           <div className="flex flex-col md:flex-row items-center justify-center gap-12 md:gap-24">
             {partners.map((partner) => (
-              <div key={partner.name} className="partner-card bg-white/10 backdrop-blur-md rounded-2xl p-8 hover:bg-white/20 hover:scale-110 transition-all duration-300 shadow-2xl opacity-0">
-                <img src={partner.image} alt={partner.name} className="h-24 md:h-32 w-auto object-contain mx-auto filter brightness-0 invert hover:brightness-100 transition-all" />
+              <div
+                key={partner.name}
+                className="partner-card bg-white/10 backdrop-blur-md rounded-2xl p-8 hover:scale-110 transition-all duration-300 shadow-2xl opacity-0 group"
+                style={{
+                  "--hover-color": partner.hoverColor,
+                }}
+              >
+
+                <img
+                  src={partner.image}
+                  alt={partner.name}
+                  className="h-24 md:h-32 w-auto object-contain mx-auto transition-all duration-300"
+                  style={{
+                    filter: "brightness(0) invert(1)",
+                  }}
+                />
+
               </div>
             ))}
           </div>
@@ -364,10 +465,12 @@ export default function HeroSection() {
             {/* Card 1 - Competition */}
             <div className="what-we-do-card flex flex-col md:flex-row gap-20 items-center opacity-0">
               <div className="flex-1">
-                <h3 className="text-5xl font-extrabold">
+                <h3 className="font-extrabold leading-tight
+               text-3xl sm:text-4xl md:text-5xl">
                   <span className="block">NEXT LEVEL GLOBAL</span>
-                  <span className="btn-neon-red-text">COMPETITION</span>
+                  <span className="block btn-neon-red-text">COMPETITION</span>
                 </h3>
+
                 <p className="text-xl mt-6">
                   Offstrike is a Tier-2 international Counter-Strike event. It is positioned to host competitive rising teams from Europe and South-East Asia. The goal is to establish Pakistan as a credible, recurring Tier-2 CS2 destination.
                 </p>
@@ -378,10 +481,12 @@ export default function HeroSection() {
             {/* Card 2 - Network & Event Execution (Reversed on Desktop) */}
             <div className="what-we-do-card flex flex-col md:flex-row-reverse gap-20 items-center opacity-0">
               <div className="flex-1">
-                <h3 className="text-5xl font-extrabold">
+                <h3 className="font-extrabold leading-tight
+               text-3xl sm:text-4xl md:text-5xl">
                   <span className="block">NEXT LEVEL NETWORK &</span>
-                  <span className="btn-neon-red-text">EVENT EXECUTION</span>
+                  <span className="block btn-neon-red-text">EVENT EXECUTION</span>
                 </h3>
+
                 <p className="text-xl mt-6">
                   Spotcomm Global has led Pakistan's e-sports network and managed services for over six years, delivering reliable, low-latency connectivity for major events. Vider Media specializes in premium e-sports production and event management, delivering high-quality broadcasts and large-scale events.
                 </p>
@@ -392,10 +497,12 @@ export default function HeroSection() {
             {/* Card 3 - Creativity */}
             <div className="what-we-do-card flex flex-col md:flex-row gap-20 items-center opacity-0">
               <div className="flex-1">
-                <h3 className="text-5xl font-extrabold">
+                <h3 className="font-extrabold leading-tight
+               text-3xl sm:text-4xl md:text-5xl">
                   <span className="block">NEXT LEVEL</span>
-                  <span className="btn-neon-red-text">CREATIVITY</span>
+                  <span className="block btn-neon-red-text">CREATIVITY</span>
                 </h3>
+
                 <p className="text-xl mt-6">
                   Powered by creative innovation, we craft new experiences at the intersection of competition and entertainment.
                 </p>
@@ -416,7 +523,8 @@ export default function HeroSection() {
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#7A2CBE]/50 to-[#7A2CBE]/90 z-0" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-5 text-center">
-          <h2 className="text-5xl lg:text-6xl font-extrabold mb-16 text-white drop-shadow-lg">
+          <h2 className="font-extrabold leading-tight
+               text-3xl sm:text-4xl md:text-5xl font-extrabold mb-16 text-white drop-shadow-lg">
             PAST <span className="hidden md:inline">EVENT</span> PERFORMANCE
           </h2>
 
@@ -450,6 +558,36 @@ export default function HeroSection() {
           </div>
         </div>
       </section>
+      {/* FAQ SECTION */}
+      <section className="bg-black text-white py-24 faq-section">
+        <div className="max-w-5xl mx-auto px-5">
+          <h2 className="text-4xl md:text-6xl font-extrabold text-center mb-16">
+            FREQUENTLY ASKED <span className="btn-neon-red-text">QUESTIONS</span>
+          </h2>
+          <div className="space-y-6">
+            {faqs.map((faq, index) => (
+              <details
+                key={index}
+                className="group bg-white/5 backdrop-blur-md rounded-2xl border border-white/10 p-6 transition-all duration-300"
+              >
+                <summary className="flex justify-between items-center cursor-pointer list-none">
+                  <h3 className="text-lg md:text-xl font-bold pr-4">
+                    {faq.question}
+                  </h3>
+
+                  <span className="text-[#CCFF33] text-3xl font-black transition-transform duration-300 group-open:rotate-45">
+                    +
+                  </span>
+                </summary>
+
+                <p className="mt-4 text-white/80 text-base md:text-lg leading-relaxed">
+                  {faq.answer}
+                </p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* Values */}
       <section className="bg-white text-black py-20 values-section">
@@ -471,10 +609,11 @@ export default function HeroSection() {
         </div>
       </section>
 
+
       {/* CTA */}
       <section className="py-20 bg-black text-white cta-section">
         <div className="max-w-7xl mx-auto px-5 flex md:flex-row flex-col justify-between gap-20">
-          <h2 className="text-5xl md:text-6xl font-extrabold leading-none cta-title opacity-0">
+          <h2 className="text-5xl md:text-7xl sm:text-3xl font-extrabold leading-none cta-title ">
             <span className="block">GET THE COMPETITIVE EDGE.</span>
             <span className="block btn-neon-red-text">JOIN THE WINNING TEAM.</span>
           </h2>

@@ -9,7 +9,8 @@
     /* Dark cyberpunk backgrounds */
     --background: 220 20% 4%;
     --foreground: 210 40% 98%;
---neon-red: 0 100% 23%; /* #760000 */
+    --neon-red: 0 100% 23%;
+    /* #760000 */
 
     --card: 220 20% 6%;
     --card-foreground: 210 40% 98%;
@@ -18,8 +19,10 @@
     --popover-foreground: 210 40% 98%;
 
     /* Neon Cyan Primary */
-    --primary: 76 100% 60%;   /* #CCFF33 */
-    --secondary: 267 63% 59%; /* #7A2CBE */
+    --primary: 76 100% 60%;
+    /* #CCFF33 */
+    --secondary: 267 63% 59%;
+    /* #7A2CBE */
 
     --background: 220 20% 4%;
     --foreground: 210 40% 98%;
@@ -64,24 +67,68 @@
   }
 }
 
-button span {
-  mix-blend-mode: difference; /* optional, neon effect ke liye */
+.partner-card:hover img {
+  filter: brightness(1) drop-shadow(0 0 12px var(--hover-color));
 }
 
-.btn-neon-red-text{
-   color: #CCFF33;
+.partner-card:hover {
+  box-shadow: 0 0 30px var(--hover-color);
 }
-.btn-neon-purple-text{
-   color: #7A2CBE;
+
+.gradient-heading {
+  background: linear-gradient(90deg,
+      #CCFF33 0%,
+      #BF78F5 50%,
+      #7F3E98 100%);
+  /* background-color: #CCFF33; */
+  /* background-color: #7F3E98; */
+  -webkit-background-clip: var(--background);
+  /* -webkit-text-fill-color: transparent; */
+  color: rgb(255, 255, 255);
 }
-.btn-neon-red-background{
+
+.social-icon img {
+  filter: grayscale(100%);
+  transition: 0.3s ease;
+}
+
+.social-icon:hover img {
+  filter: grayscale(0%);
+}
+
+.ol,
+.ul,
+.menu {
+  list-style: circle !important;
+}
+
+.image {
+  height: 40vh !important;
+}
+
+button span {
+  mix-blend-mode: difference;
+  /* optional, neon effect ke liye */
+}
+
+.btn-neon-red-text {
+  color: #CCFF33;
+}
+
+.btn-neon-purple-text {
+  color: #7A2CBE;
+}
+
+.btn-neon-red-background {
   background-color: #CCFF33;
 }
-.section-hero-bg {
+
+.what-we-do-section {
   background-image: url('/background.png');
   background-size: cover;
   background-position: center;
 }
+
 /* Neon Red Button */
 .btn-neon-red {
   @apply relative overflow-hidden px-8 py-4 font-orbitron font-semibold uppercase tracking-wider;
@@ -91,30 +138,49 @@ button span {
   transition: all 0.3s ease-out;
 }
 
+.btn-neon-red {
+  @apply relative overflow-hidden px-8 py-4 font-orbitron font-semibold uppercase tracking-wider;
+  @apply bg-transparent border-2 text-white;
+  border-color: #BF78F5;
+  color: white;
+  transition: all 0.3s ease-out;
+}
+
+.btn-purple {
+
+  background: #7A2CBE;
+  color: #CCFF33;
+  transition: all 0.3s ease-out;
+}
+
 .btn-neon-red::before {
   content: '';
   @apply absolute inset-0;
-  background: #CCFF33;
+  background: #7A2CBE;
   transform: scaleX(0);
   transform-origin: right;
   transition: transform 0.3s ease;
   z-index: -1;
 }
-.logo{
+
+.logo {
   width: 60px;
   height: 60px;
 }
+
 .btn-neon-red:hover {
-  color: rgb(0, 0, 0);
-  box-shadow: 0 0 25px #CCFF33;
+  color: rgb(255, 255, 255);
+  box-shadow: 0 0 25px #7A2CBE;
 }
-.section{
+
+.section {
   margin: auto;
   display: flex;
   justify-content: center;
   align-items: center;
   height: 50vh;
 }
+
 .btn-neon-red:hover::before {
   transform: scaleX(1);
   transform-origin: left;
@@ -134,48 +200,54 @@ button span {
     font-family: 'Inter', sans-serif;
   }
 
-  h1, h2, h3, h4, h5, h6 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     font-family: 'Orbitron', sans-serif;
   }
 }
 
 @layer components {
+
   /* Neon Text Effects */
   .text-glow-cyan {
-    text-shadow: 0 0 10px hsl(var(--neon-cyan) / 0.8), 
-                 0 0 20px hsl(var(--neon-cyan) / 0.6), 
-                 0 0 30px hsl(var(--neon-cyan) / 0.4);
+    text-shadow: 0 0 10px hsl(var(--gradient-neon) / 0.8),
+      0 0 20px hsl(var(--gradient-neon) / 0.6),
+      0 0 30px hsl(var(--gradient-neon) / 0.4);
   }
 
   .text-glow-magenta {
-    text-shadow: 0 0 10px hsl(var(--neon-magenta) / 0.8), 
-                 0 0 20px hsl(var(--neon-magenta) / 0.6), 
-                 0 0 30px hsl(var(--neon-magenta) / 0.4);
+    text-shadow: 0 0 10px hsl(var(--neon-magenta) / 0.8),
+      0 0 20px hsl(var(--neon-magenta) / 0.6),
+      0 0 30px hsl(var(--neon-magenta) / 0.4);
   }
 
   .text-glow-purple {
-    text-shadow: 0 0 10px hsl(var(--neon-purple) / 0.8), 
-                 0 0 20px hsl(var(--neon-purple) / 0.6), 
-                 0 0 30px hsl(var(--neon-purple) / 0.4);
+    text-shadow: 0 0 10px hsl(var(--neon-purple) / 0.8),
+      0 0 20px hsl(var(--neon-purple) / 0.6),
+      0 0 30px hsl(var(--neon-purple) / 0.4);
   }
 
   /* Neon Border Effects */
   .border-glow-cyan {
-    box-shadow: 0 0 5px hsl(var(--neon-cyan) / 0.5),
-                0 0 10px hsl(var(--neon-cyan) / 0.3),
-                inset 0 0 5px hsl(var(--neon-cyan) / 0.1);
+    box-shadow: 0 0 5px hsl(var(--gradient-neon) / 0.5),
+      0 0 10px hsl(var(--gradient-neon) / 0.3),
+      inset 0 0 5px hsl(var(--gradient-neon) / 0.1);
   }
 
   .border-glow-magenta {
     box-shadow: 0 0 5px hsl(var(--neon-magenta) / 0.5),
-                0 0 10px hsl(var(--neon-magenta) / 0.3),
-                inset 0 0 5px hsl(var(--neon-magenta) / 0.1);
+      0 0 10px hsl(var(--neon-magenta) / 0.3),
+      inset 0 0 5px hsl(var(--neon-magenta) / 0.1);
   }
 
   .border-glow-purple {
     box-shadow: 0 0 5px hsl(var(--neon-purple) / 0.5),
-                0 0 10px hsl(var(--neon-purple) / 0.3),
-                inset 0 0 5px hsl(var(--neon-purple) / 0.1);
+      0 0 10px hsl(var(--neon-purple) / 0.3),
+      inset 0 0 5px hsl(var(--neon-purple) / 0.1);
   }
 
   /* Animated Gradient Border */
@@ -246,20 +318,18 @@ button span {
 
   .glass-card:hover {
     @apply border-primary/50;
-    box-shadow: 0 0 30px hsl(var(--neon-cyan) / 0.1);
+    box-shadow: 0 0 30px hsl(var(--gradient-neon) / 0.1);
   }
 
   /* Scanline Effect */
   .scanlines::after {
     content: '';
     @apply absolute inset-0 pointer-events-none;
-    background: repeating-linear-gradient(
-      0deg,
-      transparent,
-      transparent 2px,
-      hsl(var(--neon-cyan) / 0.03) 2px,
-      hsl(var(--neon-cyan) / 0.03) 4px
-    );
+    background: repeating-linear-gradient(0deg,
+        transparent,
+        transparent 2px,
+        hsl(var(--gradient-neon) / 0.03) 2px,
+        hsl(var(--gradient-neon) / 0.03) 4px);
   }
 
   /* Particle container */
@@ -287,6 +357,7 @@ button span {
 }
 
 @layer utilities {
+
   /* Animation utilities */
   .animate-float {
     animation: float 6s ease-in-out infinite;
@@ -306,49 +377,234 @@ button span {
   }
 
   @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-20px); }
+
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-20px);
+    }
   }
 
   @keyframes pulse-glow {
-    0%, 100% { 
+
+    0%,
+    100% {
       opacity: 1;
       filter: brightness(1);
     }
-    50% { 
+
+    50% {
       opacity: 0.8;
       filter: brightness(1.2);
     }
   }
 
   @keyframes flicker {
-    0%, 19.999%, 22%, 62.999%, 64%, 64.999%, 70%, 100% {
+
+    0%,
+    19.999%,
+    22%,
+    62.999%,
+    64%,
+    64.999%,
+    70%,
+    100% {
       opacity: 1;
     }
-    20%, 21.999%, 63%, 63.999%, 65%, 69.999% {
+
+    20%,
+    21.999%,
+    63%,
+    63.999%,
+    65%,
+    69.999% {
       opacity: 0.4;
     }
   }
 
   @keyframes gradient-shift {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
+    0% {
+      background-position: 0% 50%;
+    }
+
+    50% {
+      background-position: 100% 50%;
+    }
+
+    100% {
+      background-position: 0% 50%;
+    }
   }
 
   /* Neon line animation */
   @keyframes neon-line {
-    0% { transform: translateX(-100%); }
-    100% { transform: translateX(100%); }
+    0% {
+      transform: translateX(-100%);
+    }
+
+    100% {
+      transform: translateX(100%);
+    }
   }
 
   .animate-neon-line {
     animation: neon-line 3s linear infinite;
   }
 }
+
 @media (max-width:991px) {
-  .logo{
-  width: 50px;
-  height: 50px;
+  .logo {
+    width: 50px;
+    height: 50px;
+  }
+  .heading {
+  font-size: 1.8rem !important;
 }
+}
+
+
+
+
+html {
+  scroll-behavior: smooth;
+}
+
+.font-poppins {
+  font-family: 'Poppins', sans-serif;
+}
+
+.font-raleway {
+  font-family: 'Raleway', sans-serif;
+}
+
+.bg-hero {
+  background: linear-gradient(90deg,
+      #CCFF33 0%,
+      #BF78F5 50%,
+      #7F3E98 100%);
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* shimmer fix */
+.sheen {
+  position: relative;
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+.sheen::before {
+  content: \"\";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  width: 140%;
+  left: -20%;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0)0%, rgba(255, 255, 255, .35)50%, rgba(255, 255, 255, 0)100%);
+  transform: translateX(-60%);
+  transition: transform .7s;
+  will-change: transform;
+}
+
+.sheen:hover::before {
+  transform: translateX(60%);
+}
+
+/* disabled pill/links look */
+.btn-disabled {
+  cursor: not-allowed;
+  opacity: .7;
+}
+
+.link-disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+  opacity: .6;
+}
+
+/* Lightweight premium card (no backdrop blur) */
+.card {
+  border-radius: 1.5rem;
+  background: rgba(20, 40, 32, .35);
+  border: 1px solid rgba(255, 255, 255, .18);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .25);
+}
+
+.faq-q {
+  font-weight: 700;
+}
+
+.faq-a {
+  opacity: .95;
+}
+
+
+
+
+.animation {
+
+  background: linear-gradient(-45deg, #7A2CBE , #BF78F5 , #000);
+  background-size: 400% 400%;
+  animation: gradient 15s ease infinite;
+}
+
+@keyframes gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  background: linear-gradient(
+    100deg,
+
+    #BF78F5,
+    #000000,
+    #CCFF33
+  );
+  background-size: 400% 400%;
+  animation: gradientMove 15s ease-in-out infinite;
+}
+
+/* smooth slow animation */
+@keyframes gradientMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at top,
+    rgba(255,255,255,0.08),
+    transparent 60%
+  );
+  pointer-events: none;
+}
+
+.heading {
+  font-size: 4rem;
 }

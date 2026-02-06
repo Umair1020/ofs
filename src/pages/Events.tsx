@@ -3,6 +3,8 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Calendar, MapPin, Users, Trophy, Clock } from 'lucide-react';
 import Layout from '@/components/Layout';
+import { Helmet } from "react-helmet-async";
+import { Link } from 'react-router-dom';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -10,14 +12,14 @@ gsap.registerPlugin(ScrollTrigger);
 const events = [
   {
     id: 1,
-    title: "OFS Championship 2025",
+    title: "Offstrike 2026",
     game: "CS2",
-  date: new Date("2026-03-15T18:00:00"),
-    location: "Karachi, Sindh",
-    prizePool: "$500,000",
-    teams: 26,
+date: new Date("2026-03-23T18:00:00"),
+    location: "Karachi, Pakistan",
+    prizePool: "$10,000",
+    teams: 6,
     status: "upcoming",
-    image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600&h=400&fit=crop",
+    image: "/banner.png",
   },
 ];
 
@@ -111,7 +113,13 @@ const Events = () => {
 
   return (
     <Layout>
+       <Helmet>
+      <title>Offstrike Events | International CS2 Esports Tournaments</title>
+      <meta name="description" content="Explore Offstrike (OFS) international esports events including Counter-Strike 2 tournaments and global competitions." />
+    </Helmet>
       <section className="relative min-h-screen pt-32 pb-20">
+
+        
         {/* Background */}
         <div className="absolute inset-0 bg-gradient-to-b from-background via-secondary/10 to-background" />
 
@@ -149,7 +157,7 @@ const Events = () => {
                       <img
                         src={event.image}
                         alt={event.title}
-                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                        className="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-700"
                       />
                       <div className="absolute inset-0 bg-gradient-to-r from-background/80 to-transparent" />
                       <span className="absolute btn-neon-purple-text top-4 left-4 px-3 py-1 bg-primary rounded-full text-xs font-orbitron font-bold text-primary-foreground">
@@ -185,9 +193,11 @@ const Events = () => {
 
                       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                         <CountdownTimer targetDate={event.date} />
+                        <Link to="/events/eventnews">
                         <button className="btn-neon text-xs py-2 px-6">
-                         Coming Soon ..
+                        Read More
                         </button>
+                        </Link>
                       </div>
                     </div>
                   </div>

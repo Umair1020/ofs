@@ -11,12 +11,12 @@ gsap.registerPlugin(ScrollTrigger);
 const events = [
   {
     id: 1,
-    title: 'OFS Championship 2025',
-    game: 'Valorant',
-    date: '2025-01-15',
-     location: "Karachi, Sindh",
-    prizePool: "$500,000",
-    teams: 26,
+    title: 'Offstrike 2026',
+    game: 'CS2',
+    date: '2026-03-23',
+     location: "Karachi, Pakistan",
+    prizePool: "$10,000",
+    teams: 6,
     status: "upcoming",
     image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600&h=400&fit=crop",
   },

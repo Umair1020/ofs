@@ -3,6 +3,8 @@ import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { Helmet } from "react-helmet-async";
+
 import { Twitter, Twitch, Youtube, Trophy, ArrowRight } from 'lucide-react';
 import Layout from '@/components/Layout';
 
@@ -112,19 +114,17 @@ const About = () => {
 
   return (
     <Layout>
+      <Helmet>
+        <title>About Offstrike 2026 | International Esports Organization</title>
+        <meta name="description" content="Learn about Offstrike (OFS), an international esports organization focused on professional CS2 tournaments, global competition, and elite gaming events." />
+      </Helmet>
+
       {/* ====== 1. VIDEO HERO - VICTORY IS A JOURNEY ====== */}
       <section ref={heroRef} className="relative h-screen min-h-[700px] overflow-hidden">
-        <video
-          className="absolute inset-0 w-full h-full object-cover"
-          autoPlay
-          loop
-          muted
-          playsInline
-          poster="https://vitality.gg/cdn/shop/files/preview_images/349aee4415df4007a8f874b482b1fe67.thumbnail.0000000000_small.jpg"
-        >
-          <source src="https://vitality.gg/cdn/shop/videos/c/vp/349aee4415df4007a8f874b482b1fe67/349aee4415df4007a8f874b482b1fe67.HD-1080p-7.2Mbps-43593502.mp4" type="video/mp4" />
+        
+        <video autoPlay loop  playsInline className="absolute inset-0 w-full h-full object-cover">
+          <source src="/aboutvideo.webm" type="video/webm" />
         </video>
-
         <div className="absolute inset-0 bg-black/50" />
 
         <div className="relative flex items-center justify-center h-full text-center px-6">
@@ -139,7 +139,7 @@ const About = () => {
       <section className="ambition-section relative h-screen min-h-[600px]">
         <div className="absolute inset-0 ">
           <img
-            src="https://vitality.gg/cdn/shop/files/54316597552_c4c3fdc5e0_o.jpg?v=1741199328"
+            src="/aboutpic.jpg"
             alt="OFS Ambition"
             className="w-full h-full object-cover opacity-50"
           />
@@ -174,8 +174,8 @@ const About = () => {
             <p>
               We are building Pakistan’s next chapter in competitive gaming, an ecosystem where high-level esports, world-class production, and global participation come together. Our mission is simple:
               elevate Pakistan into a serious, internationally recognized esports destination.
-
-              <strong className="text-primary"> OFS </strong>
+              {/* 
+              <strong className="text-primary"> OFS </strong> */} <br />
               With Counter-Strike rising worldwide, Pakistan stands at a turning point. The country now attracts global attention, talent, and investment—and for the first time ever, we are hosting a fully international Tier-2 Counter-Strike LAN, the biggest in Pakistan’s history. This landmark event brings rising teams from Europe, South-East Asia, and beyond to compete on Pakistani soil, setting a new benchmark for what’s possible in the region.
 
             </p>
@@ -251,8 +251,8 @@ const About = () => {
         </div>
       </section>
       {/* ====== 4. STATS GRID - VITALITY STYLE ====== */}
-     {/* ====== STATS GRID ====== */}
-{/* <section
+      {/* ====== STATS GRID ====== */}
+      {/* <section
   ref={statsRef}
   className="py-20 bg-black/80 relative"
   
@@ -292,7 +292,7 @@ const About = () => {
 
 
       {/* ====== 5. TEAM ROSTER (Tera original part) ====== */}
-      
+
     </Layout>
   );
 };

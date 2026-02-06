@@ -3,6 +3,8 @@ import gsap from 'gsap';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Gamepad2, Trophy, Users, Star, Rocket, X, CheckCircle } from 'lucide-react';
 import Layout from '@/components/Layout';
+import { Helmet } from "react-helmet-async";
+
 import { toast } from '@/hooks/use-toast';
 
 const benefits = [
@@ -40,6 +42,11 @@ const JoinNow = () => {
 
   return (
     <Layout>
+      <Helmet>
+  <title>Join Offstrike (OFS) | Compete in Global CS2 Esports Tournaments</title>
+  <meta name="description" content="Join Offstrike (OFS) and compete in international Counter-Strike 2 esports tournaments alongside elite teams and professional players." />
+</Helmet>
+
       <section className="relative min-h-screen pt-32 pb-20">
         <div className="absolute inset-0 bg-gradient-to-b from-background via-neon-magenta/5 to-background" />
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-neon-magenta/10 blur-[150px]" />

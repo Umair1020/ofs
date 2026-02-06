@@ -3,6 +3,8 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Star, Zap, Award } from 'lucide-react';
 import Layout from '@/components/Layout';
+import { Helmet } from "react-helmet-async";
+
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -89,6 +91,11 @@ const Sponsors = () => {
 
   return (
     <Layout>
+      <Helmet>
+  <title>Offstrike Sponsors & Partners | Esports Collaborations</title>
+  <meta name="description" content="Meet Offstrike (OFS) sponsors and partners supporting international esports tournaments, CS2 events, and competitive gaming initiatives." />
+</Helmet>
+
       <section className="relative min-h-screen pt-32 pb-20">
         {/* Background */}
         <div className="absolute inset-0 bg-gradient-to-b from-background via-secondary/10 to-background" />

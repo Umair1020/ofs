@@ -1,20 +1,23 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
+import { Link } from 'react-router-dom';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Calendar, User, ArrowRight, Clock } from 'lucide-react';
 import Layout from '@/components/Layout';
+import { Helmet } from "react-helmet-async";
+
 
 gsap.registerPlugin(ScrollTrigger);
 
 const newsArticles = [
   {
     id: 1,
-    title: 'OFS Outplays Every Opponent to Win the CS2 Championship',
-    excerpt: 'Get ready to witness epic CS2 clashes and massive prize pools!.',
-    image: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?w=800&h=500&fit=crop',
+    title: 'Offstrike Additional Information',
+    excerpt: 'Everything you need to know about Offstrike.',
+    image: "/banner.png",
     category: 'Tournament',
     author: 'Alex Turner',
-    date: '2025-12-25',
+    date: '2025-12-15',
     readTime: '5 min read',
     featured: true,
   },
@@ -119,6 +122,11 @@ const News = () => {
 
   return (
     <Layout>
+      <Helmet>
+  <title>Offstrike News | Esports Updates & CS2 Tournament Highlights</title>
+  <meta name="description" content="Stay updated with Offstrike (OFS) esports news, CS2 tournament highlights, team announcements, and global competitive gaming updates." />
+</Helmet>
+
       <section className="relative min-h-screen pt-32 pb-20">
         {/* Background */}
         <div className="absolute inset-0 bg-gradient-to-b from-background via-secondary/10 to-background" />
@@ -145,7 +153,7 @@ const News = () => {
               className="group relative mb-12 bg-card/50 backdrop-blur-sm rounded-2xl overflow-hidden border border-border/50 hover:border-primary/50 transition-all duration-500"
             >
               <div className="flex flex-col lg:flex-row">
-                <div className="relative lg:w-1/2 h-64 lg:h-auto overflow-hidden">
+                <div className="relative lg:w-1/2 h-50 lg:h-auto overflow-hidden image">
                   <img
                     src={featuredArticle.image}
                     alt={featuredArticle.title}
@@ -179,10 +187,12 @@ const News = () => {
                       {featuredArticle.readTime}
                     </span>
                   </div>
+                  <Link to="/news/information">
                   <button className="btn-neon w-fit flex items-center gap-2">
-                    Coming Soon ..
+                    Read More
                     {/* <ArrowRight className="w-4 h-4" /> */}
                   </button>
+                  </Link>
                 </div>
               </div>
             </div>

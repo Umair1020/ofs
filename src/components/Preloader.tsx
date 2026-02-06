@@ -94,7 +94,7 @@ const Preloader = ({ onComplete }: PreloaderProps) => {
           </div>
         </div>
         <p className="text-muted-foreground text-center mt-4 font-orbitron text-sm tracking-[0.3em] uppercase">
-          Elite eSports Hub
+   The Ultimate Global Clash
         </p>
       </div>
 

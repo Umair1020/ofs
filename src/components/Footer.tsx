@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Twitter, Twitch, Youtube, Instagram, MessageCircle } from 'lucide-react';
+import { Twitter, Twitch, Youtube, Instagram, MessageCircle, Facebook, X } from 'lucide-react';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -17,11 +17,13 @@ const Footer = () => {
       { name: 'Standings', href: '#' },
       { name: 'Schedule', href: '/events' },
     ],
-    community: [
-      { name: 'Discord', href: '#' },
-      { name: 'Forums', href: '#' },
-      { name: 'Merch Store', href: '#' },
-      { name: 'Fan Art', href: '#' },
+    Social: [
+      { name: 'Linkedin', href: 'https://www.linkedin.com/company/offstrike/' },
+      { name: 'Instagram', href: 'https://www.instagram.com/offstrikegg?igsh=MXBubDNuczZiN2lobQ==' },
+      { name: 'Facebook', href: 'https://www.facebook.com/share/17YqaiAh5i/?mibextid=wwXIfr' },
+      { name: 'X', href: 'https://x.com/offstrikegg?s=11' },
+
+      // { name: 'Fan Art', href: '#' },
     ],
     legal: [
       { name: 'Privacy Policy', href: '#' },
@@ -31,12 +33,32 @@ const Footer = () => {
   };
 
   const socialLinks = [
-    { icon: Twitter, href: '#', label: 'Twitter', color: 'hover:text-[#1DA1F2]' },
-    { icon: Twitch, href: '#', label: 'Twitch', color: 'hover:text-[#9146FF]' },
-    { icon: Youtube, href: '#', label: 'YouTube', color: 'hover:text-[#FF0000]' },
-    { icon: Instagram, href: '#', label: 'Instagram', color: 'hover:text-[#E4405F]' },
-    { icon: MessageCircle, href: '#', label: 'Discord', color: 'hover:text-[#5865F2]' },
+    {
+      src: '/linkedin.png',
+      href: 'https://www.linkedin.com/company/offstrike/',
+      label: 'Linkedin',
+      className: 'hover:opacity-80'
+    },
+    {
+      src: '/x.png',
+      href: 'https://x.com/offstrikegg?s=11',
+      label: 'X',
+      className: 'hover:opacity-80'
+    },
+    {
+      src: '/facebook.png',
+      href: 'https://www.facebook.com/share/17YqaiAh5i/?mibextid=wwXIfr',
+      label: 'Facebook',
+      className: 'hover:opacity-80'
+    },
+    {
+      src: '/instagram.png',
+      href: 'https://www.instagram.com/offstrikegg?igsh=MXBubDNuczZiN2lobQ==',
+      label: 'Instagram',
+      className: 'hover:opacity-80'
+    },
   ];
+
 
   return (
     <footer className="relative bg-card/50 border-t border-border/50">
@@ -49,25 +71,32 @@ const Footer = () => {
           <div className="col-span-2">
             <Link to="/" className="inline-block mb-4">
               <span className="font-orbitron text-3xl font-black">
-                 <img src="/logo.png" className="logo" />
+                <img src="/logo.png" className="logo" />
               </span>
             </Link>
             <p className="text-muted-foreground text-sm mb-6 max-w-xs">
-              The ultimate eSports hub where champions are made and legends are born. Join our community today.
+              OFFSTRIKE is the result of a powerful joint venture between two industry leaders, combining specialized knowledge to guarantee a premium event experience.
             </p>
+            {/* Social Links */}
             {/* Social Links */}
             <div className="flex items-center gap-4">
               {socialLinks.map((social) => (
                 <a
                   key={social.label}
+                  target='_blanke'
                   href={social.href}
                   aria-label={social.label}
-                  className={`text-muted-foreground transition-colors ${social.color}`}
+                  className={`transition-all ${social.className}`}
                 >
-                  <social.icon size={20} />
+                  <img
+                    src={social.src}
+                    alt={social.label}
+                    className="w-5 h-5 object-contain"
+                  />
                 </a>
               ))}
             </div>
+
           </div>
 
           {/* Links */}
@@ -127,10 +156,10 @@ const Footer = () => {
 
           <div>
             <h4 className="font-orbitron text-sm font-bold text-foreground mb-4 uppercase tracking-wider">
-              Community
+              Social
             </h4>
             <ul className="space-y-3">
-              {footerLinks.community.map((link) => (
+              {footerLinks.Social.map((link) => (
                 <li key={link.name}>
                   <a
                     href={link.href}
@@ -163,18 +192,18 @@ const Footer = () => {
         </div>
 
         {/* Bottom bar */}
-        <div className="pt-8 border-t border-border/50 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div className="pt-8 border-t border-border/50 flex flex-col md:flex-row items-center justify-center gap-4">
           <p className="text-muted-foreground text-sm">
-            © {currentYear} OFS. All rights reserved.
+            © {currentYear} OFS.gg All rights reserved.
           </p>
-          <p className="text-muted-foreground text-xs">
+          {/* <p className="text-muted-foreground text-xs">
             Made with{' '}
             <span className="text-neon-magenta">♥</span> for the gaming community
-          </p>
+          </p> */}
         </div>
       </div>
 
-   
+
     </footer>
   );
 };

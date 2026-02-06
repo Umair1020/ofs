@@ -27,7 +27,6 @@ const Navbar = () => {
 
     const handleScroll = () => setIsScrolled(window.scrollY > 50);
     window.addEventListener('scroll', handleScroll);
-
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -46,29 +45,27 @@ const Navbar = () => {
     >
       <div className="container mx-auto px-4 md:px-6">
         <div className="flex items-center justify-between h-20">
-          {/* Logo */}
+          
+          {/* LOGO */}
           <Link to="/" className="flex items-center gap-2 group mt-2">
-            <img src="/logo.png" className="logo" />
+            <img src="/logo.png" alt="Logo" className="h-10 w-auto logo" />
           </Link>
 
-          {/* Desktop Nav */}
+          {/* DESKTOP NAV */}
           <div className="hidden md:flex items-center gap-8">
             {navItems.map((item) => (
               <Link
                 key={item.name}
                 to={item.href}
-                className={`relative font-orbitron text-sm uppercase tracking-wider transition-colors duration-300 group
-                  ${
-                    location.pathname === item.href
-                      ? 'text-[#fff]'      // ACTIVE
-                      : 'text-white hover:text-[#CCFF33]' // INACTIVE
-                  }
-                `}
+                className={`relative font-orbitron text-sm uppercase tracking-wider transition-colors duration-300 group ${
+                  location.pathname === item.href
+                    ? 'text-white'
+                    : 'text-white hover:text-[#BF78F5]'
+                }`}
               >
                 {item.name}
-
                 <span
-                  className={`absolute -bottom-1 left-0 h-0.5 bg-[#CCFF33] transition-all duration-300 ${
+                  className={`absolute -bottom-1 left-0 h-0.5 bg-[#BF78F5] transition-all duration-300 ${
                     location.pathname === item.href
                       ? 'w-full'
                       : 'w-0 group-hover:w-full'
@@ -78,24 +75,32 @@ const Navbar = () => {
             ))}
           </div>
 
-          {/* CTA */}
+          {/* DESKTOP CTA */}
           <div className="hidden md:block">
             <Link to="/join" className="btn-neon-red text-xs py-2 px-6 text-white">
+              Join Now
+            </Link>
+          </div>
+
+          {/* MOBILE RIGHT ACTIONS */}
+          <div className="md:hidden flex items-center gap-3">
+           <Link
+  to="/join"
+  className="btn-neon-red text-[10px] py-1 px-2.5 text-white whitespace-nowrap leading-none"
+>
   Join Now
 </Link>
 
+            <button
+              className="text-white p-2"
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            >
+              {isMobileMenuOpen ? <X size={26} /> : <Menu size={26} />}
+            </button>
           </div>
-
-          {/* Mobile Menu Button */}
-          <button
-            className="md:hidden text-white p-2"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          >
-            {isMobileMenuOpen ? <X size={26} /> : <Menu size={26} />}
-          </button>
         </div>
 
-        {/* Mobile Menu */}
+        {/* MOBILE MENU */}
         <div
           className={`md:hidden absolute top-20 left-0 right-0 bg-background/95 backdrop-blur-xl border-b border-border transition-all duration-300 ${
             isMobileMenuOpen ? 'opacity-100 visible' : 'opacity-0 invisible'
@@ -106,22 +111,15 @@ const Navbar = () => {
               <Link
                 key={item.name}
                 to={item.href}
-                className={`font-orbitron text-sm uppercase tracking-wider transition-colors py-2 
-                  ${
-                    location.pathname === item.href
-                      ? 'text-[#fff]'      // ACTIVE
-                      : 'text-white hover:text-[#CCFF33]' // INACTIVE
-                  }
-                `}
+                className={`font-orbitron text-sm uppercase tracking-wider py-2 transition-colors ${
+                  location.pathname === item.href
+                    ? 'text-white'
+                    : 'text-white hover:text-[#BF78F5]'
+                }`}
               >
                 {item.name}
               </Link>
             ))}
-
-            <Link to="/join" className="btn-neon-red text-xs py-2 px-6">
-  Join Now
-</Link>
-
           </div>
         </div>
       </div>
